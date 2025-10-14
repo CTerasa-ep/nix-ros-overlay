@@ -120,7 +120,7 @@ in with lib; {
 
   lely-core-libraries = lib.patchExternalProjectGit rosSuper.lely-core-libraries {
     url = "https://gitlab.com/lely_industries/lely-core.git";
-    rev = "b63a0b6f79d3ea91dc221724b42dae49894449fc";
+    rev = "9e3267d26018f6f6babd50786f6ae2af89cc57ea";
     fetchgitArgs = {
       hash = "sha256-PFakrt23MvJZ1hu72uot8obOQbJgJuJwcwJpXhMuEVk=";
       leaveDotGit = true;
