@@ -414,6 +414,25 @@ in {
 
   mp-units-vendor = lib.patchAmentVendorGit rosSuper.mp-units-vendor {};
 
+  mqtt-client = rosSuper.mqtt-client.overrideAttrs ({
+    patches ? [], ...
+  }: {
+    patches = patches ++ [
+      # Backported https://github.com/ika-rwth-aachen/mqtt_client/pull/94
+      (self.fetchpatch2 {
+        url = "https://github.com/ika-rwth-aachen/mqtt_client/commit/6b7290b11a2e7829eb211a6825750918ed004200.patch?full_index=1";
+        hash = "sha256-i1DqD4g72eepXvzXT+q4gqADXu619XBCSfdmhAAQ5qw=";
+        stripLen = 1;
+      })
+      # Backported https://github.com/ika-rwth-aachen/mqtt_client/pull/93
+      (self.fetchpatch2 {
+        url = "https://github.com/ika-rwth-aachen/mqtt_client/commit/fbbaf1ab684689019edc930c1528b33ec2319d8f.patch?full_index=1";
+        hash = "sha256-rNj5n1WkfRtkthzyjW4YI1+Z7U92Pu64lx1eNKgBrd0=";
+        stripLen = 1;
+      })
+    ];
+  });
+
   mrt-cmake-modules = rosSuper.mrt-cmake-modules.overrideAttrs ({
     patches ? [], ...
   }: {
